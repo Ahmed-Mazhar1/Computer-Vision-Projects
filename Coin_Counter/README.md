@@ -8,7 +8,7 @@ A classical computer vision pipeline built with Python, OpenCV, and NumPy that d
 
 | Original Input (`data/Scatered_Coins.jpeg`) | Annotated Output (`results/Scatered_Coins_out.jpg`) |
 | :---: | :---: |
-| <img src="Coin_Counter/data/Scatered_Coins.jpeg" width="380" alt="Input coins with reference card"/> | <img src="Coin_Counter/results/Scatered_Coins_out.jpg" width="380" alt="Detected coins and total value"/> |
+| <img src="data/Scatered_Coins.jpeg" width="380" alt="Input coins with reference card"/> | <img src="results/Scatered_Coins_out.jpg" width="380" alt="Detected coins and total value"/> |
 
 ### Quantitative Evaluation
 
