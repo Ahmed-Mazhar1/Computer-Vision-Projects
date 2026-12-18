@@ -1,0 +1,11 @@
+sheet,score,total,needs_review,manual_answers,answers
+Student A.jpeg,13,20,0,3,ACBDE-BCDEAEDC-ABCDE
+Student B.jpeg,20,20,0,0,ABCDEABCDEABCDEABCDE
+Student C.jpeg,18,20,0,0,ABCDEDACDEABCDEABCDE
+Student D.jpeg,20,20,0,0,ABCDEABCDEABCDEABCDE
+Student E.jpeg,0,20,20,0,-------------------?
+Student F.jpeg,20,20,0,0,ABCDEABCDEABCDEABCDE
+Student G.jpeg,20,20,0,0,ABCDEABCDEABCDEABCDE
+Student H.jpeg,20,20,0,0,ABCDEABCDEABCDEABCDE
+Student I.jpeg,16,20,0,2,ABCDEABCEBABCDEDACDE
+Student J.jpeg,19,20,0,1,ABCDEABCDEABCDEAB-DE
