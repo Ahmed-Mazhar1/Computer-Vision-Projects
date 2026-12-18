@@ -33,18 +33,6 @@ python main.py
 
 ---
 
-## 1. Egyptian Currency Coin Counter & Sorter
-
-Counts scattered Egyptian coins (`1 EGP`, `50 pt`, `25 pt`) from a single overhead photo. An in-frame `85.6 mm` reference card gives the physical scale, each coin is classified by diameter, and the total value is computed. Full details are in [`Coin_Counter/README.md`](./Coin_Counter/README.md).
-
-| Original Input | Annotated Output |
-| :---: | :---: |
-| <img src="Coin_Counter/data/Scatered_Coins.jpeg" width="380" alt="Input coins with reference card"/> | <img src="Coin_Counter/results/Scatered_Coins_out.jpg" width="380" alt="Detected coins and total value"/> |
-
-**Result on the test image:** 14 of 14 coins detected, 9.00 EGP predicted vs. 9.25 EGP actual (97.3% value accuracy). One brass `50 pt` coin with a strong reflection was classified as a `25 pt`.
-
----
-
 ## Repository Structure
 
 ```text
