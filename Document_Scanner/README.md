@@ -36,23 +36,47 @@ For each input, `results/` gets three images: `*_1_detected.jpg` (outline on the
 
 ## Visual Results
 
-| Input photo | Detected corners | Final scan |
+**Success: strongly rotated page (Image 4)**
+
+| Detected corners | Rectified page | Final scan |
 | :---: | :---: | :---: |
-| <img src="data/YOUR_PHOTO.jpg" width="250"/> | <img src="results/YOUR_PHOTO_1_detected.jpg" width="250"/> | <img src="results/YOUR_PHOTO_3_scan.jpg" width="250"/> |
+| <img src="results/Image%204_1_detected.jpg" width="250"/> | <img src="results/Image%204_2_warped.jpg" width="250"/> | <img src="results/Image%204_3_scan.jpg" width="250"/> |
+
+**Near success: tilted page with a shadow (Image 7)**
+
+| Detected corners | Rectified page | Final scan |
+| :---: | :---: | :---: |
+| <img src="results/Image%207_1_detected.jpg" width="250"/> | <img src="results/Image%207_2_warped.jpg" width="250"/> | <img src="results/Image%207_3_scan.jpg" width="250"/> |
+
+**Failure: wrong shape detected (Image 10)**
+
+| Detected corners | Rectified page | Final scan |
+| :---: | :---: | :---: |
+| <img src="results/Image%2010_1_detected.jpg" width="250"/> | <img src="results/Image%2010_2_warped.jpg" width="250"/> | <img src="results/Image%2010_3_scan.jpg" width="250"/> |
 
 ### Evaluation
 
-| Photo set | Photos | Corners found automatically | Needed `--manual` |
-| :--- | :---: | :---: | :---: |
-| Documents (varied angles and lighting) | _N_ | _N_ | _N_ |
+Automatic mode (no `--paper`, no `--manual`) was run on 10 phone photos of A4 pages on a wooden desk, taken at different angles and under indoor lighting with shadows.
 
-* **Failure cases:** _describe the photos where detection failed and why (low contrast with the background, a corner outside the frame, and so on)._
+| Result | Photos | Images |
+| :--- | :---: | :--- |
+| A 4-corner outline was returned | 10 / 10 | 1–10 |
+| Whole page outlined correctly | 1 / 10 | 4 |
+| Almost correct (a thin strip at the bottom is cut off) | 1 / 10 | 7 |
+| Bottom part of the page cut off | 7 / 10 | 1, 2, 3, 5, 6, 8, 9 |
+| Wrong shape (not the page) | 1 / 10 | 10 |
+
+* **Bottom of the page cut off:** In most portrait photos, the bottom edge of the outline lands above the real bottom of the page, often along a shadow or a fold. A strong line inside the page can make a closed 4-point contour that is smaller than the page. The warp still works, but part of the page is lost.
+* **Folded corner (Image 1):** The page's top-left corner is folded, so the outline follows the fold instead of the page corner.
+* **Wrong shape (Image 10):** The page is strongly rotated and touches the calculator and other papers. The largest 4-point contour is a thin triangle-like shape across the page, so the scan is unusable. This photo needs `--manual`.
+* **Lighting:** Shadows from the phone and the hand cross several pages (Images 3, 5, 7). The adaptive threshold removes most of them in the final scan, but they also add false edges during corner detection.
 
 ---
 
 ## Limitations & Future Work
 
 * **Contrast with the background:** A white page on a white table has no clear edge, so detection fails.
+* **Edges inside the page:** Strong lines inside the page (shadows, folds, printed table borders) can form a smaller 4-point contour that is picked instead of the page outline.
 * **Curved or folded pages:** The homography assumes a flat page.
 * **Aspect ratio:** Without `--paper`, a very tilted page comes out slightly stretched.
 * **Planned improvements:** Automatic corner detection from Hough-line intersections, and batch conversion of a folder of photos into one searchable PDF.
