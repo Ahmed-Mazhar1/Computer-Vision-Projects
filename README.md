@@ -9,8 +9,8 @@ A collection of classical and applied computer vision projects implemented in Py
 | Catalog # | Project | Tier | Status | Directory |
 | :-: | :--- | :-: | :-: | :--- |
 | 4 | **Egyptian Currency Coin Counter & Sorter** | 1 | Done | [`Coin_Counter/`](./Coin_Counter) |
-| 1 | Automatic Document & ID Scanner | 1 | Planned | `Document_Scanner/` |
-| 5 | Automated Bubble-Sheet Exam Grader | 1 | Planned | `Bubble_Sheet_Grader/` |
+| 1 | **Automatic Document & ID Scanner** | 1 | Done | [`Document_Scanner/`](./Document_Scanner) |
+| 5 | **Automated Bubble-Sheet Exam Grader** | 1 | Done | [`Bubble_Sheet_Grader/`](./Bubble_Sheet_Grader) |
 | 3 | Landmark & Campus Panorama Stitcher | 1 | Planned | `Panorama_Stitcher/` |
 | 2 | Ring-Road Lane & Vehicle-Edge Detector | 1 | Planned | `Lane_Detector/` |
 | 6 | Sports Court Line Detector & Top-Down View | 1 | Planned | `Court_Line_Detector/` |
@@ -52,6 +52,22 @@ Computer-Vision-Projects/
 ├── Coin_Counter/
 │   ├── data/
 │   ├── results/
+│   ├── main.py
+│   ├── requirements.txt
+│   └── README.md
+├── Document_Scanner/
+│   ├── data/
+│   ├── results/
+│   ├── main.py
+│   ├── requirements.txt
+│   └── README.md
+├── Bubble_Sheet_Grader/
+│   ├── data/
+│   ├── results/
+│   ├── template/
+│   ├── answer_key.txt
+│   ├── layout.py
+│   ├── make_template.py
 │   ├── main.py
 │   ├── requirements.txt
 │   └── README.md
