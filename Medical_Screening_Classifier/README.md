@@ -62,7 +62,7 @@ We expected viral pneumonia, which usually looks more diffuse on X-ray, to be ha
 7. **Evaluation:** confusion matrix, precision / recall / F1, ROC-AUC, per-subtype rates, occlusion maps.
 
 ## Dataset
-[Chest X-Ray Images (Pneumonia)](https://www.kaggle.com/datasets/paultimothymooney/chest-xray-pneumonia): Kermany et al., *Cell* 2018, CC BY 4.0. About 5,860 pediatric chest X-rays. Not included in this repository.
+[Chest X-Ray Images (Pneumonia)](https://www.kaggle.com/datasets/paultimothymooney/chest-xray-pneumonia): Kermany et al., *Cell* 2018, CC BY 4.0. About 5,860 pediatric chest X-rays. Not included in this repository: download it from Kaggle and extract `chest_xray/` into this folder.
 
 | Split | Normal | Pneumonia | Total |
 |---|---|---|---|
@@ -72,8 +72,8 @@ We expected viral pneumonia, which usually looks more diffuse on X-ray, to be ha
 
 ## How to run
 ```bash
-git clone https://github.com/Ahmed-Mazhar1/Medical_Screening_Classifier.git
-cd Medical_Screening_Classifier
+git clone https://github.com/Ahmed-Mazhar1/computer-vision-projects.git
+cd computer-vision-projects/Medical_Screening_Classifier
 pip install -r requirements.txt
 jupyter notebook pneumonia_classifier.ipynb
 ```
@@ -87,7 +87,7 @@ Training took about 45 minutes on a laptop CPU (about 3–4 minutes per epoch, 1
 Medical_Screening_Classifier/
 ├── pneumonia_classifier.ipynb   # full pipeline
 ├── requirements.txt
-├── outputs/                     # figures + summary (model weights not committed)
+├── outputs/                     # figures + summary.txt (model weights not committed: re-create them by running the notebook)
 └── chest_xray/                  # dataset (not committed, download from Kaggle)
 ```
 

@@ -1,1 +1,12 @@
-.venv
+.venv/
+.idea/
+__pycache__/
+.ipynb_checkpoints/
+
+# datasets (download separately)
+chest_xray/
+__MACOSX/
+
+# model weights (too big for git)
+*.pt
+*.pth

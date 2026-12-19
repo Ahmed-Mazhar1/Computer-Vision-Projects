@@ -1,6 +1,6 @@
 # Computer Vision Projects
 
-A collection of classical and applied computer vision projects implemented in Python using OpenCV and NumPy, built for the CSE381 Computer Vision course at MSA University.
+A collection of classical and learned computer vision projects in Python, built for the CSE381 / CSE5635 Computer Vision course at MSA University. The classical projects use OpenCV and NumPy; the deep-learning project uses PyTorch.
 
 ---
 
@@ -14,10 +14,10 @@ A collection of classical and applied computer vision projects implemented in Py
 | 3 | **Landmark & Campus Panorama Stitcher** | 1 | Done | [`Panorama_Stitcher/`](./Panorama_Stitcher) |
 | 2 | **Ring-Road Lane & Vehicle-Edge Detector** | 1 | Done | [`Lane_Detector/`](./Lane_Detector) |
 | 6 | **Sports Court Line Detector & Top-Down View** | 1 | Done | [`Court_Line_Detector/`](./Court_Line_Detector) |
+| 18 | **Medical Imaging Screening Classifier** | 3 | Done | [`Medical_Screening_Classifier/`](./Medical_Screening_Classifier) |
 | 11 | Build-Your-Own-ISP Demo | 2 | Planned | `ISP_Demo/` |
 | 10 | Multi-Exposure HDR Fusion | 2 | Planned | `HDR_Fusion/` |
 | 8 | Photogrammetric Fruit & Produce Sizer | 2 | Planned | `Fruit_Sizer/` |
-| 18 | Medical Imaging Screening Classifier | 3 | Planned | `Medical_Screening_Classifier/` |
 
 ---
 
@@ -31,6 +31,7 @@ A collection of classical and applied computer vision projects implemented in Py
 | [`Panorama_Stitcher/`](./Panorama_Stitcher) | SIFT/ORB, ratio test, RANSAC homography, automatic ordering, gain compensation, feather blending | 4 of 4 door photos linked and ordered correctly into one panorama |
 | [`Lane_Detector/`](./Lane_Detector) | Canny, trapezoidal ROI, HoughLinesP, slope-based left/right split, temporal smoothing, departure warning | Works on synthetic road clips with ground truth (line error about 10-15 px of 960, offset error 0.05 m mean). On two real clips it is much weaker: both lines are measured on only about 25-31% of frames, and the departure warning is not reliable. See its README |
 | [`Court_Line_Detector/`](./Court_Line_Detector) | Top-hat line mask, HoughLinesP, template fit, homography, top-down warp, tactical diagram | Court type chosen by the user (basketball, football or table tennis). On synthetic photos the corners are found within 3 px on five of six photos (one fails), and corners clicked 6-12 px off are pulled back to within 4 px. Not yet measured on real photos |
+| [`Medical_Screening_Classifier/`](./Medical_Screening_Classifier) | ResNet-18 transfer learning (frozen backbone + new head, then fine-tuned `layer4`), class-weighted loss, threshold tuned on validation, occlusion maps | On 624 held-out chest X-rays: 89.3% accuracy, ROC-AUC 0.979, 388 of 390 pneumonia cases caught (99.5% recall) at the cost of 65 false alarms out of 234 normal X-rays (72.2% specificity). Occlusion maps show the model sometimes uses cues outside the lungs |
 
 Each project's README lists its limitations.
 
@@ -45,6 +46,8 @@ cd <project folder>
 pip install -r requirements.txt
 python main.py
 ```
+
+`Medical_Screening_Classifier/` is a Jupyter notebook instead of a script, and its dataset (about 1.2 GB) is not included. Download it from Kaggle first, then run `pneumonia_classifier.ipynb`. Its README has the steps.
 
 ---
 
@@ -96,6 +99,11 @@ Computer-Vision-Projects/
 │   ├── main.py
 │   ├── make_test_photos.py
 │   ├── evaluate.py
+│   ├── requirements.txt
+│   └── README.md
+├── Medical_Screening_Classifier/
+│   ├── outputs/
+│   ├── pneumonia_classifier.ipynb
 │   ├── requirements.txt
 │   └── README.md
 ├── .gitignore
