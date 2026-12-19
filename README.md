@@ -11,13 +11,27 @@ A collection of classical and applied computer vision projects implemented in Py
 | 4 | **Egyptian Currency Coin Counter & Sorter** | 1 | Done | [`Coin_Counter/`](./Coin_Counter) |
 | 1 | **Automatic Document & ID Scanner** | 1 | Done | [`Document_Scanner/`](./Document_Scanner) |
 | 5 | **Automated Bubble-Sheet Exam Grader** | 1 | Done | [`Bubble_Sheet_Grader/`](./Bubble_Sheet_Grader) |
-| 3 | Landmark & Campus Panorama Stitcher | 1 | Done | [`Panorama_Stitcher/`](./Panorama_Stitcher) |
-| 2 | Ring-Road Lane & Vehicle-Edge Detector | 1 | Done | [`Lane_Detector/`](./Lane_Detector) |
+| 3 | **Landmark & Campus Panorama Stitcher** | 1 | Done | [`Panorama_Stitcher/`](./Panorama_Stitcher) |
+| 2 | **Ring-Road Lane & Vehicle-Edge Detector** | 1 | Done | [`Lane_Detector/`](./Lane_Detector) |
 | 6 | Sports Court Line Detector & Top-Down View | 1 | Planned | `Court_Line_Detector/` |
 | 11 | Build-Your-Own-ISP Demo | 2 | Planned | `ISP_Demo/` |
 | 10 | Multi-Exposure HDR Fusion | 2 | Planned | `HDR_Fusion/` |
 | 8 | Photogrammetric Fruit & Produce Sizer | 2 | Planned | `Fruit_Sizer/` |
 | 18 | Medical Imaging Screening Classifier | 3 | Planned | `Medical_Screening_Classifier/` |
+
+---
+
+## Project Summaries
+
+| Project | Main techniques | Headline result |
+| :--- | :--- | :--- |
+| [`Coin_Counter/`](./Coin_Counter) | Hough circles, reference card for scale, diameter classification | 14 of 14 coins detected, 9.00 EGP predicted vs 9.25 EGP actual (97.3%) |
+| [`Document_Scanner/`](./Document_Scanner) | Canny, contours, homography, adaptive threshold | Flat scan from a tilted phone photo of a page or ID card |
+| [`Bubble_Sheet_Grader/`](./Bubble_Sheet_Grader) | Corner-marker homography, per-bubble darkness, answer key, manual review | 9 graded sheets, average 18.4 / 20; 174 of 180 answers read directly, 6 flagged and fixed by hand. A sheet photographed upside down is not graded (documented limitation) |
+| [`Panorama_Stitcher/`](./Panorama_Stitcher) | SIFT/ORB, ratio test, RANSAC homography, automatic ordering, gain compensation, feather blending | 4 of 4 door photos linked and ordered correctly into one panorama |
+| [`Lane_Detector/`](./Lane_Detector) | Canny, trapezoidal ROI, HoughLinesP, slope-based left/right split, temporal smoothing, departure warning | Works on synthetic road clips with ground truth (line error about 10-15 px of 960, offset error 0.05 m mean). On two real clips it is much weaker: both lines are measured on only about 25-31% of frames, and the departure warning is not reliable. See its README |
+
+Each project's README lists its limitations.
 
 ---
 
@@ -57,6 +71,21 @@ Computer-Vision-Projects/
 │   ├── layout.py
 │   ├── make_template.py
 │   ├── main.py
+│   ├── requirements.txt
+│   └── README.md
+├── Panorama_Stitcher/
+│   ├── data/
+│   ├── results/
+│   ├── main.py
+│   ├── requirements.txt
+│   └── README.md
+├── Lane_Detector/
+│   ├── data/
+│   ├── data_synthetic/
+│   ├── results/
+│   ├── main.py
+│   ├── make_test_clips.py
+│   ├── evaluate.py
 │   ├── requirements.txt
 │   └── README.md
 ├── .gitignore
