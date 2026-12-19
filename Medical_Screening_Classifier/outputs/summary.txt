@@ -1,0 +1,10 @@
+
+Model            : ResNet-18 (ImageNet), frozen backbone + new head + fine-tuned layer4
+Train / val / test: 4708 / 524 / 624 images
+Threshold        : 0.652 (chosen on validation)
+Test accuracy    : 0.893
+ROC-AUC          : 0.979
+PNEUMONIA recall : 0.995   (sensitivity — missed cases: 2)
+NORMAL recall    : 0.722   (specificity — false alarms: 65)
+PNEUMONIA prec.  : 0.857
+Macro F1         : 0.878
