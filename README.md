@@ -12,7 +12,7 @@ A collection of classical and applied computer vision projects implemented in Py
 | 1 | **Automatic Document & ID Scanner** | 1 | Done | [`Document_Scanner/`](./Document_Scanner) |
 | 5 | **Automated Bubble-Sheet Exam Grader** | 1 | Done | [`Bubble_Sheet_Grader/`](./Bubble_Sheet_Grader) |
 | 3 | Landmark & Campus Panorama Stitcher | 1 | Done | [`Panorama_Stitcher/`](./Panorama_Stitcher) |
-| 2 | Ring-Road Lane & Vehicle-Edge Detector | 1 | Done | ['Lane_Detector'](./Lane_Detector) |
+| 2 | Ring-Road Lane & Vehicle-Edge Detector | 1 | Done | [`Lane_Detector/`](./Lane_Detector) |
 | 6 | Sports Court Line Detector & Top-Down View | 1 | Planned | `Court_Line_Detector/` |
 | 11 | Build-Your-Own-ISP Demo | 2 | Planned | `ISP_Demo/` |
 | 10 | Multi-Exposure HDR Fusion | 2 | Planned | `HDR_Fusion/` |
