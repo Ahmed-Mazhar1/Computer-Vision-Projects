@@ -95,3 +95,4 @@ Annotated output videos for both clips are in `results/` (`day_lanes.mp4`, `Nigh
 - No road-edge or kerb detection when there is no paint.
 - Real footage: the departure warning is not validated. With only one visible line it uses the last lane width, which gives false warnings (see the real-footage results). A future fix is to warn only when both lines were measured in recent frames and to lower the flat-slope limit for faint edge lines.
 - Portrait clips with a large dashboard area leave the detector only a thin band of road. Landscape footage with the phone high on the windscreen works much better.
+ 
