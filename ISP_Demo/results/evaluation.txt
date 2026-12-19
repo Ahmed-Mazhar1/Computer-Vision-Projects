@@ -1,0 +1,21 @@
+ISP evaluation on 4 simulated RAW images (astronaut, chelsea, coffee, rocket)
+PSNR in dB (higher = closer to ground truth), SSIM 0-1. Averages over the samples.
+
+1. Demosaic (true white balance; final sRGB image, plus PSNR in linear light before gamma)
+   method                 clean PSNR clean SSIM clean lin. noisy PSNR noisy SSIM noisy lin.     ms
+   Nearest (2x2 blocks)        27.14      0.853      28.23      26.55      0.747      27.88    7.8
+   Bilinear (Lab 9)            30.53      0.918      31.91      29.73      0.832      31.39   11.5
+   Malvar-He-Cutler            30.25      0.919      34.15      28.91      0.799      32.80   11.6
+   OpenCV bilinear             30.53      0.918      31.91      29.73      0.832      31.39    7.9
+   OpenCV edge-aware           30.60      0.918      31.91      29.76      0.830      31.37    7.5
+
+2. White balance (bilinear demosaic, noisy RAW; true gains are R 2.00, B 1.50)
+   method          PSNR    SSIM   gains found per sample (R/G/B)
+   gray_world     20.88   0.803   astronaut 1.24/1.00/1.66, chelsea 1.14/1.00/2.28, coffee 0.73/1.00/3.02, rocket 2.22/1.00/0.92
+   white_patch    26.12   0.827   astronaut 1.86/1.00/1.45, chelsea 1.48/1.00/1.53, coffee 1.81/1.00/1.66, rocket 1.46/1.00/2.63
+   as_shot        29.73   0.832   astronaut 2.00/1.00/1.50, chelsea 2.00/1.00/1.50, coffee 2.00/1.00/1.50, rocket 2.00/1.00/1.50
+   none           20.31   0.821   astronaut 1.00/1.00/1.00, chelsea 1.00/1.00/1.00, coffee 1.00/1.00/1.00, rocket 1.00/1.00/1.00
+
+3. Gamma curve (bilinear, true white balance, noisy RAW)
+   power 1/2.2 (Lab 9)    PSNR  29.03   SSIM 0.815
+   sRGB curve             PSNR  29.73   SSIM 0.832

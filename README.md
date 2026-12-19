@@ -1,6 +1,6 @@
 # Computer Vision Projects
 
-A collection of classical and learned computer vision projects in Python, built for the CSE381 / CSE5635 Computer Vision course at MSA University. The classical projects use OpenCV and NumPy; the deep-learning project uses PyTorch.
+A collection of classical and learned computer vision projects in Python, built for the CSE381 / CSE5635 Computer Vision course at MSA University. The classical projects use OpenCV and NumPy; the deep-learning project uses PyTorch, and the ISP demo is a Streamlit web app.
 
 ---
 
@@ -15,7 +15,7 @@ A collection of classical and learned computer vision projects in Python, built 
 | 2 | **Ring-Road Lane & Vehicle-Edge Detector** | 1 | Done | [`Lane_Detector/`](./Lane_Detector) |
 | 6 | **Sports Court Line Detector & Top-Down View** | 1 | Done | [`Court_Line_Detector/`](./Court_Line_Detector) |
 | 18 | **Medical Imaging Screening Classifier** | 3 | Done | [`Medical_Screening_Classifier/`](./Medical_Screening_Classifier) |
-| 11 | Build-Your-Own-ISP Demo | 2 | Planned | `ISP_Demo/` |
+| 11 | **Build-Your-Own-ISP Demo** | 2 | Done | [`ISP_Demo/`](./ISP_Demo) |
 | 10 | Multi-Exposure HDR Fusion | 2 | Planned | `HDR_Fusion/` |
 | 8 | Photogrammetric Fruit & Produce Sizer | 2 | Planned | `Fruit_Sizer/` |
 
@@ -32,6 +32,7 @@ A collection of classical and learned computer vision projects in Python, built 
 | [`Lane_Detector/`](./Lane_Detector) | Canny, trapezoidal ROI, HoughLinesP, slope-based left/right split, temporal smoothing, departure warning | Works on synthetic road clips with ground truth (line error about 10-15 px of 960, offset error 0.05 m mean). On two real clips it is much weaker: both lines are measured on only about 25-31% of frames, and the departure warning is not reliable. See its README |
 | [`Court_Line_Detector/`](./Court_Line_Detector) | Top-hat line mask, HoughLinesP, template fit, homography, top-down warp, tactical diagram | Court type chosen by the user (basketball, football or table tennis). On synthetic photos the corners are found within 3 px on five of six photos (one fails), and corners clicked 6-12 px off are pulled back to within 4 px. Not yet measured on real photos |
 | [`Medical_Screening_Classifier/`](./Medical_Screening_Classifier) | ResNet-18 transfer learning (frozen backbone + new head, then fine-tuned `layer4`), class-weighted loss, threshold tuned on validation, occlusion maps | On 624 held-out chest X-rays: 89.3% accuracy, ROC-AUC 0.979, 388 of 390 pneumonia cases caught (99.5% recall) at the cost of 65 false alarms out of 234 normal X-rays (72.2% specificity). Occlusion maps show the model sometimes uses cues outside the lungs |
+| [`ISP_Demo/`](./ISP_Demo) | Streamlit app: black level, 5 demosaic methods (bilinear, Malvar, OpenCV...), gray-world / white-patch / as-shot white balance, DNG colour matrix, gamma; simulated RAW with ground truth | Stage-by-stage web demo; also tested on a real iPhone 11 Pro DNG (colours close to the phone's own JPEG with as-shot white balance + colour matrix). On 4 simulated RAW images: bilinear matches OpenCV exactly (29.7 dB on noisy RAW) and beats nearest by 3.2 dB; gray-world white balance fails on colourful scenes (20.9 dB vs 29.7 dB with the true gains); the sRGB curve beats Lab 9's 2.2 power (+0.7 dB) |
 
 Each project's README lists its limitations.
 
@@ -46,6 +47,8 @@ cd <project folder>
 pip install -r requirements.txt
 python main.py
 ```
+
+`ISP_Demo/` is a web app: run `streamlit run app.py` instead of `python main.py`.
 
 `Medical_Screening_Classifier/` is a Jupyter notebook instead of a script, and its dataset (about 1.2 GB) is not included. Download it from Kaggle first, then run `pneumonia_classifier.ipynb`. Its README has the steps.
 
@@ -104,6 +107,15 @@ Computer-Vision-Projects/
 ├── Medical_Screening_Classifier/
 │   ├── outputs/
 │   ├── pneumonia_classifier.ipynb
+│   ├── requirements.txt
+│   └── README.md
+├── ISP_Demo/
+│   ├── samples/
+│   ├── results/
+│   ├── app.py
+│   ├── isp.py
+│   ├── make_samples.py
+│   ├── evaluate.py
 │   ├── requirements.txt
 │   └── README.md
 ├── .gitignore

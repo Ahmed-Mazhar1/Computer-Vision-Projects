@@ -1,0 +1,12 @@
+{
+  "pattern": "RGGB",
+  "black": 64,
+  "white": 16383,
+  "wb_gains": [
+    2.0,
+    1.0,
+    1.5
+  ],
+  "source": "scikit-image data.coffee()",
+  "simulated": true
+}
