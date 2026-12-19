@@ -1,0 +1,2 @@
+clip,frames,roi_brightness,both_lines_pct,measured_both_pct,lost_pct,warning_frames,fps_processing,video
+Night.mp4,395,50.2,94.2,31.4,5.8,230,81.6,Night_lanes.mp4

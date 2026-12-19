@@ -11,7 +11,7 @@ A collection of classical and applied computer vision projects implemented in Py
 | 4 | **Egyptian Currency Coin Counter & Sorter** | 1 | Done | [`Coin_Counter/`](./Coin_Counter) |
 | 1 | **Automatic Document & ID Scanner** | 1 | Done | [`Document_Scanner/`](./Document_Scanner) |
 | 5 | **Automated Bubble-Sheet Exam Grader** | 1 | Done | [`Bubble_Sheet_Grader/`](./Bubble_Sheet_Grader) |
-| 3 | Landmark & Campus Panorama Stitcher | 1 | Planned | `Panorama_Stitcher/` |
+| 3 | Landmark & Campus Panorama Stitcher | 1 | Done | [`Panorama_Stitcher/`](./Panorama_Stitcher) |
 | 2 | Ring-Road Lane & Vehicle-Edge Detector | 1 | Planned | `Lane_Detector/` |
 | 6 | Sports Court Line Detector & Top-Down View | 1 | Planned | `Court_Line_Detector/` |
 | 11 | Build-Your-Own-ISP Demo | 2 | Planned | `ISP_Demo/` |
@@ -30,18 +30,6 @@ cd <project folder>
 pip install -r requirements.txt
 python main.py
 ```
-
----
-
-## 1. Egyptian Currency Coin Counter & Sorter
-
-Counts scattered Egyptian coins (`1 EGP`, `50 pt`, `25 pt`) from a single overhead photo. An in-frame `85.6 mm` reference card gives the physical scale, each coin is classified by diameter, and the total value is computed. Full details are in [`Coin_Counter/README.md`](./Coin_Counter/README.md).
-
-| Original Input | Annotated Output |
-| :---: | :---: |
-| <img src="Coin_Counter/data/Scatered_Coins.jpeg" width="380" alt="Input coins with reference card"/> | <img src="Coin_Counter/results/Scatered_Coins_out.jpg" width="380" alt="Detected coins and total value"/> |
-
-**Result on the test image:** 14 of 14 coins detected, 9.00 EGP predicted vs. 9.25 EGP actual (97.3% value accuracy). One brass `50 pt` coin with a strong reflection was classified as a `25 pt`.
 
 ---
 
