@@ -110,7 +110,7 @@ Course instructor: Prof. Ghada Abdelhady · TA: Eng. Youmna Ahmed
 The projects come from the course's capstone & portfolio catalog: all six Tier 1 projects, plus two Tier 2 and two Tier 3 projects.
 
 ## About me
-**Ahmed Mazhar (Medo)** — Computer Systems Engineering student at MSA University.
+**Ahmed Hossam** — Computer Systems Engineering student at MSA University.
 
 [![LinkedIn](https://img.shields.io/badge/LinkedIn-ahmed--mazhar--ah2004-0A66C2?logo=linkedin&logoColor=white)](https://www.linkedin.com/in/ahmed-mazhar-ah2004)
 [![GitHub](https://img.shields.io/badge/GitHub-Ahmed--Mazhar1-181717?logo=github&logoColor=white)](https://github.com/Ahmed-Mazhar1)
