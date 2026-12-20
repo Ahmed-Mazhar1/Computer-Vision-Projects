@@ -1,0 +1,9 @@
+# dataset (download from Kaggle)
+data/*
+!data/.gitkeep
+
+# trained model (too big for git)
+*.pt
+
+.ipynb_checkpoints/
+__pycache__/
