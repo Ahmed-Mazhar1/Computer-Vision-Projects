@@ -16,7 +16,7 @@ A collection of classical and learned computer vision projects in Python, built 
 | 6 | **Sports Court Line Detector & Top-Down View** | 1 | Done | [`Court_Line_Detector/`](./Court_Line_Detector) |
 | 18 | **Medical Imaging Screening Classifier** | 3 | Done | [`Medical_Screening_Classifier/`](./Medical_Screening_Classifier) |
 | 11 | **Build-Your-Own-ISP Demo** | 2 | Done | [`ISP_Demo/`](./ISP_Demo) |
-| 10 | Multi-Exposure HDR Fusion | 2 | Planned | `HDR_Fusion/` |
+| 10 | **Multi-Exposure HDR Fusion** | 2 | Done | [`HDR_Fusion/`](./HDR_Fusion) |
 | 8 | Photogrammetric Fruit & Produce Sizer | 2 | Planned | `Fruit_Sizer/` |
 
 ---
@@ -33,6 +33,7 @@ A collection of classical and learned computer vision projects in Python, built 
 | [`Court_Line_Detector/`](./Court_Line_Detector) | Top-hat line mask, HoughLinesP, template fit, homography, top-down warp, tactical diagram | Court type chosen by the user (basketball, football or table tennis). On synthetic photos the corners are found within 3 px on five of six photos (one fails), and corners clicked 6-12 px off are pulled back to within 4 px. Not yet measured on real photos |
 | [`Medical_Screening_Classifier/`](./Medical_Screening_Classifier) | ResNet-18 transfer learning (frozen backbone + new head, then fine-tuned `layer4`), class-weighted loss, threshold tuned on validation, occlusion maps | On 624 held-out chest X-rays: 89.3% accuracy, ROC-AUC 0.979, 388 of 390 pneumonia cases caught (99.5% recall) at the cost of 65 false alarms out of 234 normal X-rays (72.2% specificity). Occlusion maps show the model sometimes uses cues outside the lungs |
 | [`ISP_Demo/`](./ISP_Demo) | Streamlit app: black level, 5 demosaic methods (bilinear, Malvar, OpenCV...), gray-world / white-patch / as-shot white balance, DNG colour matrix, gamma; simulated RAW with ground truth | Stage-by-stage web demo; also tested on a real iPhone 11 Pro DNG (colours close to the phone's own JPEG with as-shot white balance + colour matrix). On 4 simulated RAW images: bilinear matches OpenCV exactly (29.7 dB on noisy RAW) and beats nearest by 3.2 dB; gray-world white balance fails on colourful scenes (20.9 dB vs 29.7 dB with the true gains); the sRGB curve beats Lab 9's 2.2 power (+0.7 dB) |
+| [`HDR_Fusion/`](./HDR_Fusion) | Exposure-bracket merge: MTB alignment, sRGB / Debevec linearization, hat weighting, radiance map, ghost removal, local (bilateral) and Reinhard tone mapping, Mertens comparison; synthetic desert scene with ground truth | On a synthetic desert scene: 0.08-0.14 stops radiance error (linearizing cuts error ~3.6x, Debevec beats sRGB); ghost removal cuts error where a person walked from 0.94 to 0.19 stops with 0% false alarms; local tone map leaves no black pixels and doubles highlight detail. On a real handheld iPhone bracket of a sunlit window: 2.8x the highlight detail of the best single shot (window grid recovered) |
 
 Each project's README lists its limitations.
 
@@ -115,6 +116,15 @@ Computer-Vision-Projects/
 │   ├── app.py
 │   ├── isp.py
 │   ├── make_samples.py
+│   ├── evaluate.py
+│   ├── requirements.txt
+│   └── README.md
+├── HDR_Fusion/
+│   ├── data/
+│   ├── results/
+│   ├── hdr.py
+│   ├── main.py
+│   ├── make_synthetic.py
 │   ├── evaluate.py
 │   ├── requirements.txt
 │   └── README.md

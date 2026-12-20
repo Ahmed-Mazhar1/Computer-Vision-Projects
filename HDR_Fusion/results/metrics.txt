@@ -1,0 +1,14 @@
+Scene: data  (3 exposures, 960x1280 px, exposure from estimated)
+Settings: linearize=srgb weights=hat align=True deghost=False  |  time 4.5 s
+Dynamic range of the merged radiance (1st-99.9th percentile): 8.8 stops
+Highlight region = 9.7% of pixels (clipped in the best single exposure); shadow region = 0.8% (nearly black in it)
+
+image                     clipped %  crushed %  highlight detail  shadow detail
+Best single exposure           9.72       0.01              6.07          10.85
+Darkest exposure               8.29      17.11             23.13           2.65
+Brightest exposure            15.71       1.06              2.54          21.63
+HDR + local tone map           9.79       0.00             17.16          10.75
+HDR + Reinhard                10.15       0.00              6.71           8.83
+Mertens fusion                10.68       0.00              2.70          17.99
+
+(detail = mean edge strength, higher = more visible texture in that region)
