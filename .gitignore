@@ -10,3 +10,7 @@ __MACOSX/
 # model weights (too big for git)
 *.pt
 *.pth
+
+# per-project data (download / generated, not committed)
+Leaf_Disease_Classifier/data/
+HDR_Fusion/synthetic/
