@@ -1,0 +1,8 @@
+
+Crop / classes      : tomato / 10 (Bacterial spot, Early blight, Healthy, Late blight, Leaf Mold, Mosaic virus, Septoria leaf spot, Spider mites, Target Spot, Yellow Leaf Curl Virus)
+Images used         : 5773 (train 4041 / val 866 / test 866)
+kNN colour only     : accuracy 0.897  macro-F1 0.898
+kNN texture only    : accuracy 0.658  macro-F1 0.656
+kNN colour+texture  : accuracy 0.908  macro-F1 0.910  (k=1)
+ResNet-18 fine-tuned: accuracy 0.942  macro-F1 0.943  (training 10.1 min on cpu)
+Test mistakes       : kNN 80 / 866  vs  ResNet-18 50 / 866

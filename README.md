@@ -17,7 +17,7 @@ A collection of classical and learned computer vision projects in Python, built 
 | 18 | **Medical Imaging Screening Classifier** | 3 | Done | [`Medical_Screening_Classifier/`](./Medical_Screening_Classifier) |
 | 11 | **Build-Your-Own-ISP Demo** | 2 | Done | [`ISP_Demo/`](./ISP_Demo) |
 | 10 | **Multi-Exposure HDR Fusion** | 2 | Done | [`HDR_Fusion/`](./HDR_Fusion) |
-| 8 | Photogrammetric Fruit & Produce Sizer | 2 | Planned | `Fruit_Sizer/` |
+| 13 | **Crop Leaf-Disease Classifier** | 3 | Done | [`Leaf_Disease_Classifier/`](./Leaf_Disease_Classifier) |
 
 ---
 
@@ -34,6 +34,7 @@ A collection of classical and learned computer vision projects in Python, built 
 | [`Medical_Screening_Classifier/`](./Medical_Screening_Classifier) | ResNet-18 transfer learning (frozen backbone + new head, then fine-tuned `layer4`), class-weighted loss, threshold tuned on validation, occlusion maps | On 624 held-out chest X-rays: 89.3% accuracy, ROC-AUC 0.979, 388 of 390 pneumonia cases caught (99.5% recall) at the cost of 65 false alarms out of 234 normal X-rays (72.2% specificity). Occlusion maps show the model sometimes uses cues outside the lungs |
 | [`ISP_Demo/`](./ISP_Demo) | Streamlit app: black level, 5 demosaic methods (bilinear, Malvar, OpenCV...), gray-world / white-patch / as-shot white balance, DNG colour matrix, gamma; simulated RAW with ground truth | Stage-by-stage web demo; also tested on a real iPhone 11 Pro DNG (colours close to the phone's own JPEG with as-shot white balance + colour matrix). On 4 simulated RAW images: bilinear matches OpenCV exactly (29.7 dB on noisy RAW) and beats nearest by 3.2 dB; gray-world white balance fails on colourful scenes (20.9 dB vs 29.7 dB with the true gains); the sRGB curve beats Lab 9's 2.2 power (+0.7 dB) |
 | [`HDR_Fusion/`](./HDR_Fusion) | Exposure-bracket merge: MTB alignment, sRGB / Debevec linearization, hat weighting, radiance map, ghost removal, local (bilateral) and Reinhard tone mapping, Mertens comparison; synthetic desert scene with ground truth | On a synthetic desert scene: 0.08-0.14 stops radiance error (linearizing cuts error ~3.6x, Debevec beats sRGB); ghost removal cuts error where a person walked from 0.94 to 0.19 stops with 0% false alarms; local tone map leaves no black pixels and doubles highlight detail. On a real handheld iPhone bracket of a sunlit window: 2.8x the highlight detail of the best single shot (window grid recovered) |
+| [`Leaf_Disease_Classifier/`](./Leaf_Disease_Classifier) | Classical baseline (HSV colour histograms, LBP and GLCM texture + kNN) vs transfer-learned ResNet-18 (frozen head, then fine-tuned `layer4`) on the 10 PlantVillage tomato classes | On 866 test images: kNN 90.8% accuracy (colour alone 89.7%, texture alone 65.8%), ResNet-18 94.2% (macro-F1 0.943), i.e. 37% fewer mistakes (50 vs 80). Frozen ImageNet features alone (80.7% val) lost to kNN; fine-tuning made the CNN win. Hardest class: Early blight |
 
 Each project's README lists its limitations.
 
@@ -126,6 +127,12 @@ Computer-Vision-Projects/
 │   ├── main.py
 │   ├── make_synthetic.py
 │   ├── evaluate.py
+│   ├── requirements.txt
+│   └── README.md
+├── Leaf_Disease_Classifier/
+│   ├── data/
+│   ├── results/
+│   ├── leaf_disease_classifier.ipynb
 │   ├── requirements.txt
 │   └── README.md
 ├── .gitignore
